@@ -16,6 +16,7 @@ export const trackingLinks = sqliteTable("tracking_links", {
     .references(() => users.id, { onDelete: "cascade" }),
   code: text("code").notNull().unique(),
   targetUrl: text("target_url").notNull(),
+  discountCode: text("discount_code"),
   isActive: integer("is_active", { mode: "boolean" }).notNull().default(true),
   createdAt: integer("created_at", { mode: "timestamp" })
     .notNull()

@@ -18,7 +18,7 @@ export async function PUT(
 
   const { id, applicationId } = await params;
   const body = await request.json();
-  const { status, reviewNote } = body;
+  const { status, reviewNote, purchaseUrl, discountCode } = body;
 
   if (!["approved", "rejected"].includes(status)) {
     return NextResponse.json({ error: "無效的狀態" }, { status: 400 });
@@ -47,22 +47,25 @@ export async function PUT(
     })
     .where(eq(applications.id, applicationId));
 
-  // If approved, generate tracking link
+  // If approved, generate tracking link with vendor-provided purchase URL / discount code
   if (status === "approved") {
     const app = await db.query.applications.findFirst({
       where: eq(applications.id, applicationId),
     });
 
     if (app) {
-      // Get product URL for the target
-      let targetUrl = "https://example.com";
-      if (collab.productId) {
+      // Use vendor-provided purchaseUrl, or fall back to product URL
+      let targetUrl = purchaseUrl || "";
+      if (!targetUrl && collab.productId) {
         const product = await db.query.products.findFirst({
           where: eq(products.id, collab.productId),
         });
         if (product?.url) {
           targetUrl = product.url;
         }
+      }
+      if (!targetUrl) {
+        targetUrl = "https://example.com";
       }
 
       const code = nanoid(8);
@@ -75,6 +78,7 @@ export async function PUT(
         kolId: app.kolId,
         code,
         targetUrl: trackingUrl,
+        discountCode: discountCode || null,
       });
     }
   }

@@ -94,10 +94,14 @@ async function seed() {
     id: product1Id,
     vendorId: vendor1Id,
     name: "NeoWatch Pro Series",
-    description: "最新智慧手錶，支援心率監測與運動追蹤",
+    description: "最新智慧手錶，支援心率監測與運動追蹤。搭載 AMOLED 螢幕，續航力達 14 天，支援 100+ 運動模式。防水等級 5ATM。",
     category: "3C科技",
+    imageUrl: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400",
     price: 8500,
     url: "https://example.com/neowatch",
+    sku: "NW-PRO-001",
+    specs: "螢幕：1.43 吋 AMOLED\n續航：14 天\n防水：5ATM\n重量：52g\n顏色：黑色、銀色",
+    stock: 150,
   });
 
   const product2Id = nanoid();
@@ -105,10 +109,14 @@ async function seed() {
     id: product2Id,
     vendorId: vendor2Id,
     name: "HydraGlow 精華液",
-    description: "高效保濕精華液，適合各種膚質",
+    description: "高效保濕精華液，適合各種膚質。含玻尿酸與維他命 B5 成分，深層保濕鎖水，改善乾燥與暗沉。",
     category: "美妝保養",
+    imageUrl: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400",
     price: 1200,
     url: "https://example.com/hydraglow",
+    sku: "HG-SERUM-30",
+    specs: "容量：30ml\n成分：玻尿酸、維他命 B5、菸鹼醯胺\n膚質：全膚質適用\n保存期限：24 個月",
+    stock: 500,
   });
 
   const product3Id = nanoid();
@@ -116,10 +124,14 @@ async function seed() {
     id: product3Id,
     vendorId: vendor1Id,
     name: "BassBoost 耳機",
-    description: "無線降噪耳機，音質卓越",
+    description: "無線降噪耳機，音質卓越。搭載 40mm 驅動單體，主動降噪技術，30 小時續航。",
     category: "3C科技",
+    imageUrl: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",
     price: 3500,
     url: "https://example.com/bassboost",
+    sku: "BB-ANC-X1",
+    specs: "驅動單體：40mm\n降噪：主動降噪 ANC\n續航：30 小時\n藍牙：5.3\n重量：250g\n顏色：黑色、白色",
+    stock: 80,
   });
   console.log("Created 3 products");
 

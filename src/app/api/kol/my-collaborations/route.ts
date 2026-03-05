@@ -21,6 +21,7 @@ export async function GET() {
       status: applications.status,
       trackingCode: trackingLinks.code,
       trackingUrl: trackingLinks.targetUrl,
+      discountCode: trackingLinks.discountCode,
       clickCount: sql<number>`(
         SELECT COUNT(*) FROM tracking_clicks
         WHERE tracking_clicks.tracking_link_id = ${trackingLinks.id}

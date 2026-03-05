@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { APPLICATION_STATUS } from "@/lib/constants";
-import { Copy, ExternalLink } from "lucide-react";
+import { Copy, ExternalLink, Tag } from "lucide-react";
 import { toast } from "sonner";
 
 interface MyCollaboration {
@@ -19,6 +19,7 @@ interface MyCollaboration {
   status: string;
   trackingCode: string | null;
   trackingUrl: string | null;
+  discountCode: string | null;
   clickCount: number;
   createdAt: string;
 }
@@ -41,6 +42,11 @@ export default function KolMyCollaborationsPage() {
     const url = `${window.location.origin}/api/tracking/${code}`;
     navigator.clipboard.writeText(url);
     toast.success("連結已複製");
+  };
+
+  const copyText = (text: string) => {
+    navigator.clipboard.writeText(text);
+    toast.success("折扣碼已複製");
   };
 
   const statusGroups = {
@@ -109,23 +115,51 @@ export default function KolMyCollaborationsPage() {
                           </Badge>
                         </div>
                       </CardHeader>
-                      {collab.status === "approved" && collab.trackingCode && (
-                        <CardContent className="pt-0">
-                          <div className="flex items-center gap-2 p-3 bg-muted rounded-md">
-                            <code className="text-sm flex-1 truncate">
-                              {window.location.origin}/api/tracking/{collab.trackingCode}
-                            </code>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => copyLink(collab.trackingCode!)}
-                            >
-                              <Copy className="h-4 w-4" />
-                            </Button>
-                          </div>
-                          <p className="text-sm text-muted-foreground mt-2">
-                            點擊數: {collab.clickCount}
-                          </p>
+                      {collab.status === "approved" && (collab.trackingCode || collab.discountCode) && (
+                        <CardContent className="pt-0 space-y-3">
+                          {collab.trackingCode && (
+                            <div>
+                              <p className="text-sm font-medium mb-1 flex items-center gap-1">
+                                <ExternalLink className="h-3.5 w-3.5" />
+                                專屬購買連結
+                              </p>
+                              <div className="flex items-center gap-2 p-3 bg-muted rounded-md">
+                                <code className="text-sm flex-1 truncate">
+                                  {window.location.origin}/api/tracking/{collab.trackingCode}
+                                </code>
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => copyLink(collab.trackingCode!)}
+                                >
+                                  <Copy className="h-4 w-4" />
+                                </Button>
+                              </div>
+                              <p className="text-sm text-muted-foreground mt-1">
+                                點擊數: {collab.clickCount}
+                              </p>
+                            </div>
+                          )}
+                          {collab.discountCode && (
+                            <div>
+                              <p className="text-sm font-medium mb-1 flex items-center gap-1">
+                                <Tag className="h-3.5 w-3.5" />
+                                專屬折扣碼
+                              </p>
+                              <div className="flex items-center gap-2 p-3 bg-muted rounded-md">
+                                <code className="text-sm flex-1 font-mono font-bold tracking-wider">
+                                  {collab.discountCode}
+                                </code>
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => copyText(collab.discountCode!)}
+                                >
+                                  <Copy className="h-4 w-4" />
+                                </Button>
+                              </div>
+                            </div>
+                          )}
                         </CardContent>
                       )}
                     </Card>

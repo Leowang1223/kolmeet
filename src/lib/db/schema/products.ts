@@ -11,7 +11,11 @@ export const products = sqliteTable("products", {
   category: text("category").notNull(),
   imageUrl: text("image_url"),
   price: real("price").notNull(),
-  url: text("url"),
+  url: text("url").notNull(),
+  sku: text("sku"),
+  specs: text("specs"), // JSON string: { key: value }
+  stock: integer("stock"),
+  sortOrder: integer("sort_order").notNull().default(0),
   isActive: integer("is_active", { mode: "boolean" }).notNull().default(true),
   createdAt: integer("created_at", { mode: "timestamp" })
     .notNull()
